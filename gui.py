@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-import temperature_converter as tc
+import main as tc  # Importing functions from main.py
 
 def perform_conversion():
     try:
@@ -20,13 +20,13 @@ def perform_conversion():
             result = tc.kelvin_to_celsius(temp)
             output_label.config(text=f"Temperature in Celsius: {result:.2f}")
         else:
-            output_label.config(text="Select a conversion type.")
+            output_label.config(text="Please select a valid conversion type.")
     except ValueError:
-        messagebox.showerror("Invalid Input", "Please enter a valid numeric value.")
+        messagebox.showerror("Invalid Input", "Please enter a numeric value.")
 
-# GUI Setup
+# ---------------- GUI Setup ---------------- #
 root = tk.Tk()
-root.title("Temperature Converter")
+root.title("Task 1: Temperature Converter")
 
 title_label = ttk.Label(root, text="Temperature Converter", font=("Helvetica", 16))
 title_label.pack(pady=10)
